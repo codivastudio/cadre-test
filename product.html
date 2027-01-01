@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="تفاصيل اللوحة المخصصة وسعرها، مع الطلب عبر واتساب.">
+<title>ATHAR – Wall Art Studio | لوحات مخصصة</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23c2346b' d='M12 21C5 15.500 2 12 2 8.300A5.300 5.300 0 0 1 12 6a5.300 5.300 0 0 1 10 2.300c0 3.700-3 7.200-10 12.700Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" dir="ltr">ATHAR <small>Wall Art Studio</small></a>
+  <nav aria-label="القائمة الرئيسية"><a href="index.html#collection">لوحتنا المميزة</a><a href="index.html#how">طريقة الطلب</a><a href="index.html#social">تواصلوا معنا</a></nav>
+  <a class="btn small" data-order href="index.html#collection">اطلبوا الآن</a>
+</div></header>
+<main>
+<div id="missing" class="wrap empty-page hidden"><h1>هذه اللوحة غير موجودة</h1><a class="btn" href="index.html#collection">العودة إلى المتجر</a></div>
+<div id="page">
+<section class="product-top"><div class="wrap">
+  <p class="back"><a href="index.html#collection">→ العودة إلى المتجر</a></p>
+  <div class="studio">
+    <div class="gallery"><button type="button" id="zoom-open" aria-label="تكبير الصورة"><img id="p-image" alt="" width="736" height="920"></button><div id="thumbs"></div><small>اضغطوا على الصورة لتكبيرها</small></div>
+    <div class="info">
+      <h1 id="p-title"></h1><p class="price" id="p-price"></p><p class="lead" id="p-desc"></p>
+      <button type="button" id="start" class="btn">اطلبوا هذه اللوحة</button>
+      <div class="box"><h3>التفاصيل والتخصيص</h3><ul id="features" class="checks"></ul></div>
+      <div class="box"><h3>طريقة الطلب</h3><p>ارفعوا صورتكم، أدخلوا معلوماتكم، ثم أكدوا عبر واتساب وأرسلوا باقي الصور في المحادثة نفسها.</p></div>
+      <div class="box"><h3>التوصيل</h3><p>يظهر سعر التوصيل عند اختيار الولاية. الأسعار الحالية مؤقتة وتُؤكد معكم قبل الإرسال.</p></div>
+    </div>
+  </div>
+</div></section>
+<section id="order" class="band hidden"><div class="wrap">
+<header class="heading"><p class="eyebrow">خصّصوا طلبكم</p><h2 id="selected-title"></h2></header>
+  <div class="studio">
+    <div class="preview">
+      <div class="scene"><div id="art"><span id="empty">أضيفوا صورتكم لرؤيتها داخل اللوحة</span><img id="preview-customer" class="hidden" alt="صورتكم داخل اللوحة"><div id="preview-text"></div></div></div>
+      <div class="pair">
+        <figure><img id="preview-product" alt="اللوحة المختارة"><figcaption>اللوحة المختارة</figcaption></figure>
+        <figure><img id="preview-original" class="hidden" alt="صورتكم الأصلية"><figcaption>صورتكم الأصلية</figcaption></figure>
+      </div>
+      <small>المعاينة تقريبية، وقد تُقص حواف الصورة حسب المقاس.</small>
+    </div>
+    <form id="order-form" novalidate>
+      <label>المقاس<select id="size-select" required></select></label>
+      <label>الكمية<input id="quantity" type="number" min="1" max="20" value="1" inputmode="numeric" required></label>
+      <div class="full">
+        <label id="drop">اضغطوا لاختيار صورتكم أو اسحبوها هنا<small>JPG أو PNG أو WEBP، حتى 10 ميغا</small><input id="customer-file" type="file" accept=".jpg,.jpeg,.png,.webp,image/png,image/jpeg,image/webp" required></label>
+        <div id="file-actions" class="hidden"><span id="file-name" dir="auto"></span><button type="button" id="replace">تغيير الصورة</button><button type="button" id="remove">حذف</button></div>
+      </div>
+      <label class="full"><span id="text-label">الكتابة على اللوحة (اختياري)</span><input id="custom-text" maxlength="60" placeholder="مثال: ذكرى 2026"></label>
+      <label>الاسم الكامل<input id="customer-name" autocomplete="name" minlength="3" maxlength="80" required></label>
+      <label>رقم الهاتف<input id="customer-phone" type="tel" dir="ltr" autocomplete="tel" placeholder="0550 12 34 56" required></label>
+      <label class="full">الولاية<select id="wilaya" autocomplete="address-level1" required></select></label>
+      <label class="full">العنوان الكامل<input id="customer-address" autocomplete="street-address" minlength="5" maxlength="200" placeholder="البلدية، الحي، رقم المنزل" required></label>
+      <label class="full">ملاحظات إضافية<textarea id="customer-notes" rows="3" maxlength="400"></textarea></label>
+      <div class="full sum">
+        <p>ثمن المنتج <span id="subtotal"></span></p>
+        <p>التوصيل (سعر مؤقت) <span id="fee"></span></p>
+        <p class="total">المجموع <strong id="total"></strong></p>
+      </div>
+      <button id="submit-btn" class="btn full" type="submit">تأكيد الطلب عبر واتساب</button>
+      <p id="status-msg" class="full" role="status" aria-live="polite"></p>
+      <a id="wa-link" class="btn full hidden" rel="noopener">فتح واتساب</a>
+    </form>
+  </div>
+</div></section>
+</div>
+<dialog id="zoom"><button type="button" id="zoom-close" aria-label="إغلاق">✕</button><img id="zoom-image" alt=""></dialog>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div><p class="brand" dir="ltr">ATHAR <small>Wall Art Studio</small></p><p>لوحات مخصصة وهدايا شخصية، نصنعها من صوركم وذكرياتكم.</p></div>
+    <nav aria-label="روابط الموقع"><h3>روابط</h3><a href="index.html#collection">لوحتنا المميزة</a><a href="index.html#how">طريقة الطلب</a><a href="index.html#social">تواصلوا معنا</a></nav>
+    <div><h3>تابعونا</h3><div class="social"></div></div>
+  </div>
+  <p class="copy" dir="ltr">© <span id="year"></span> ATHAR – Wall Art Studio</p>
+</footer>
+<script src="config.js"></script>
+<script src="products.js"></script>
+<script src="shared.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
