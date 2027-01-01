@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>ATHAR – Wall Art Studio | لوحات مخصصة</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="#" dir="ltr">ATHAR <small>Wall Art Studio</small></a><nav><a href="#collection">اللوحات</a><a href="#how">طريقة الطلب</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div><h1>صورتكم، لوحة تزيّن جداركم</h1><p>اختاروا اللوحة، أضيفوا صورتكم وكتابتكم، ثم أكدوا الطلب عبر واتساب.</p><a class="btn" href="#collection">اختاروا لوحتكم</a></div>
+  <div class="wall" aria-hidden="true"><i></i><i></i><i></i></div>
+</div></section>
+<section id="collection" class="wrap"><h2>اللوحات</h2><div id="products-grid" class="grid"></div></section>
+<dialog id="customizer" aria-labelledby="selected-title">
+  <button type="button" id="close" aria-label="إغلاق">✕</button>
+  <h2 id="selected-title"></h2>
+  <div class="studio">
+    <div class="preview">
+      <div class="scene"><div id="art"><span id="empty">أضيفوا صورتكم لرؤيتها داخل اللوحة</span><img id="preview-customer" class="hidden" alt="صورتكم داخل اللوحة"><div id="preview-text"></div></div></div>
+      <div class="pair">
+        <figure><img id="preview-product" alt="اللوحة المختارة"><figcaption>اللوحة المختارة</figcaption></figure>
+        <figure><img id="preview-original" class="hidden" alt="صورتكم الأصلية"><figcaption>صورتكم الأصلية</figcaption></figure>
+      </div>
+      <small>المعاينة تقريبية، وقد تُقص حواف الصورة حسب المقاس.</small>
+    </div>
+    <form id="order-form" novalidate>
+      <label>المقاس<select id="size-select" required></select></label>
+      <label>الكمية<input id="quantity" type="number" min="1" max="20" value="1" inputmode="numeric" required></label>
+      <div class="full">
+        <label id="drop">اضغطوا لاختيار صورتكم أو اسحبوها هنا<small>JPG أو PNG أو WEBP، حتى 10 ميغا</small><input id="customer-file" type="file" accept=".jpg,.jpeg,.png,.webp,image/png,image/jpeg,image/webp" required></label>
+        <div id="file-actions" class="hidden"><span id="file-name" dir="auto"></span><button type="button" id="replace">تغيير الصورة</button><button type="button" id="remove">حذف</button></div>
+      </div>
+      <label class="full">الكتابة على اللوحة (اختياري)<input id="custom-text" maxlength="60" placeholder="مثال: ذكرى 2026"></label>
+      <label>الاسم الكامل<input id="customer-name" autocomplete="name" minlength="3" maxlength="80" required></label>
+      <label>رقم الهاتف<input id="customer-phone" type="tel" dir="ltr" autocomplete="tel" placeholder="0550 12 34 56" required></label>
+      <label>ابحثوا عن الولاية<input id="wilaya-search" type="search" placeholder="الاسم أو الرقم: Oran أو 31" autocomplete="off"></label>
+      <label>الولاية<select id="wilaya" required></select></label>
+      <label class="full">العنوان الكامل<input id="customer-address" autocomplete="street-address" minlength="5" maxlength="200" placeholder="البلدية، الحي، رقم المنزل" required></label>
+      <label class="full">ملاحظات إضافية<textarea id="customer-notes" rows="3" maxlength="400"></textarea></label>
+      <p class="total full">المجموع (دون التوصيل) <strong id="total"></strong></p>
+      <button id="submit-btn" class="btn full" type="submit">تأكيد الطلب عبر واتساب</button>
+      <p id="status-msg" class="full" role="status" aria-live="polite"></p>
+      <a id="wa-link" class="btn full hidden" rel="noopener">فتح واتساب</a>
+    </form>
+  </div>
+</dialog>
+<section id="how" class="wrap"><h2>طريقة الطلب</h2><ol><li>اختاروا اللوحة والمقاس.</li><li>أضيفوا صورتكم ومعلومات التوصيل.</li><li>اضغطوا «إرسال» داخل واتساب لإتمام الطلب.</li></ol></section>
+</main>
+<footer dir="ltr">ATHAR – Wall Art Studio</footer>
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
